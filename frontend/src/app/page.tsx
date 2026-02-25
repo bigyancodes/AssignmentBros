@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, CheckCircle, Clock, Code, FileText, Globe, Gradua
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import CountryTabs from "@/components/CountryTabs";
+import Footer from "@/components/Footer";
 
 const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
   ssr: false,
@@ -716,6 +717,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

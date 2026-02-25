@@ -1,0 +1,128 @@
+import Link from "next/link";
+import { Facebook, Instagram, Linkedin, Twitter, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
+
+export default function Footer() {
+    const currentYear = new Date().getFullYear();
+
+    return (
+        <footer className="bg-gray-900 border-t border-gray-800 overflow-hidden relative flex flex-col justify-between pt-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex-grow">
+                {/* Top Section — 4 Columns */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-4">
+
+                    {/* Column 1: Brand */}
+                    <div className="space-y-6">
+                        <Link href="/" className="inline-flex items-center gap-2 group">
+                            <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-emerald-500/20 group-hover:bg-emerald-400 transition-colors">
+                                E
+                            </div>
+                            <span className="text-xl font-bold text-white tracking-tight">
+                                Elite<span className="text-gray-400 font-medium">Assign</span>
+                            </span>
+                        </Link>
+                        <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
+                            Premium academic support designed to help you excel. Your success is our mission.
+                        </p>
+                        <div className="flex items-center gap-4">
+                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
+                                <Twitter size={18} />
+                            </Link>
+                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
+                                <Facebook size={18} />
+                            </Link>
+                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
+                                <Instagram size={18} />
+                            </Link>
+                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
+                                <Linkedin size={18} />
+                            </Link>
+                        </div>
+                    </div>
+
+                    {/* Column 2: Quick Links */}
+                    <div>
+                        <h3 className="text-white font-bold mb-6 tracking-wide">Quick Links</h3>
+                        <ul className="space-y-4">
+                            {['Home', 'Services', 'How It Works', 'Reviews', 'FAQ'].map((item) => (
+                                <li key={item}>
+                                    <Link href={`#${item.toLowerCase().replaceAll(' ', '-')}`} className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
+                                        <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                                        {item}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Column 3: Services */}
+                    <div>
+                        <h3 className="text-white font-bold mb-6 tracking-wide">Top Services</h3>
+                        <ul className="space-y-4">
+                            {['Assignment Writing', 'Programming Projects', 'Essay Writing', 'Dissertation Help', 'Online Exam Support'].map((item) => (
+                                <li key={item}>
+                                    <Link href="#services" className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
+                                        <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                                        {item}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Column 4: Contact Info */}
+                    <div>
+                        <h3 className="text-white font-bold mb-6 tracking-wide">Contact Us</h3>
+                        <ul className="space-y-5">
+                            <li className="flex items-start gap-3 text-gray-400 text-sm">
+                                <Phone size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                                <div>
+                                    <span className="block text-white mb-1">WhatsApp</span>
+                                    <a href="https://wa.me/9779800000000" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors duration-300">
+                                        +977 980 0000 000
+                                    </a>
+                                </div>
+                            </li>
+                            <li className="flex items-start gap-3 text-gray-400 text-sm">
+                                <Mail size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                                <div>
+                                    <span className="block text-white mb-1">Email</span>
+                                    <a href="mailto:contact@eliteassign.com" className="hover:text-emerald-400 transition-colors duration-300">
+                                        contact@eliteassign.com
+                                    </a>
+                                </div>
+                            </li>
+                            <li className="flex items-start gap-3 text-gray-400 text-sm">
+                                <MapPin size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                                <div>
+                                    <span className="block text-white mb-1">Location</span>
+                                    <span>Kathmandu, Nepal<br />Serving globally (AU, UK, US)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {/* Massive Text Background */}
+            <div className="w-full relative flex justify-center items-end mt-8 mb-[-2%] select-none pointer-events-none">
+                <h1 className="text-[13vw] leading-none font-black tracking-tighter text-gray-800/60 uppercase">
+                    Elite<span className="text-emerald-900/40">Assign</span>
+                </h1>
+            </div>
+
+            {/* Bottom Legal Bar */}
+            <div className="w-full border-t border-gray-800/80 bg-gray-900 relative z-10 py-6">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p className="text-gray-500 text-sm font-medium text-center md:text-left">
+                        &copy; {currentYear} EliteAssign. All rights reserved.
+                    </p>
+                    <div className="flex items-center justify-center gap-4 sm:gap-6 text-sm font-medium text-gray-500">
+                        <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Privacy Policy</Link>
+                        <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Terms of Service</Link>
+                        <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Refund Policy</Link>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+}
