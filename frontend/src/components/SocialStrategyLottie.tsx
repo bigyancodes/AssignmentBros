@@ -28,7 +28,7 @@ export default function SocialStrategyLottie() {
     }
 
     return (
-        <div className="w-full mx-auto" style={{ maxWidth: "650px" }}>
+        <div className="w-[140%] lg:w-[160%] -mr-[20%] lg:-mr-[30%]">
             <Lottie
                 animationData={animationData}
                 loop
