@@ -1,7 +1,7 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/graduation-cap.svg" width="80" height="80" alt="Logo" />
   
-  <h1 align="center">Elite Assignment Services</h1>
+  <h1 align="center">AssignmentBros</h1>
 
   <p align="center">
     A premium, high-performance frontend for an academic assignment help service.
@@ -16,7 +16,7 @@
 <!-- ABOUT THE PROJECT -->
 ## 🌟 About The Project
 
-**Elite Assignment Services** is a modern, responsive frontend application designed to provide a premium user experience for students seeking academic assistance. It uses smooth scroll animations, high-quality Lottie and Rive interactive graphics, and a sleek dark-emerald glassmorphic theme to build trust and convey professionalism.
+**AssignmentBros** is a modern, responsive frontend application designed to provide a premium user experience for students seeking academic assistance. It uses smooth scroll animations, high-quality Lottie and Rive interactive graphics, and a sleek dark-emerald glassmorphic theme to build trust and convey professionalism.
 
 ### ✨ Key Features
 
