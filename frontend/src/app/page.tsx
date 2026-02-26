@@ -681,7 +681,7 @@ export default function Home() {
 
             {/* Email */}
             <a
-              href="mailto:contact@eliteassign.com"
+              href="mailto:contact@assignmentbros.com"
               className="group flex items-center gap-3.5 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-900 flex items-center justify-center">
@@ -689,7 +689,7 @@ export default function Home() {
               </div>
               <div className="min-w-0">
                 <h3 className="text-sm font-bold text-gray-900">Email</h3>
-                <p className="text-emerald-600 text-xs font-semibold truncate">contact@eliteassign.com</p>
+                <p className="text-emerald-600 text-xs font-semibold truncate">contact@assignmentbros.com</p>
               </div>
             </a>
 

@@ -35,10 +35,10 @@ export default function Navbar() {
                     {/* Logo / Brand */}
                     <a href="/" className="flex items-center gap-2 group">
                         <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center group-hover:bg-gray-800 transition-colors">
-                            <span className="text-white font-bold text-sm">E</span>
+                            <span className="text-white font-bold text-sm">A</span>
                         </div>
                         <span className="text-lg font-bold text-gray-900 tracking-tight">
-                            Elite<span className="text-gray-400 font-normal">Assign</span>
+                            Assignment<span className="text-gray-400 font-normal">Bros</span>
                         </span>
                     </a>
 

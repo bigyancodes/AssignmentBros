@@ -17,7 +17,7 @@ export default function Footer() {
                                 E
                             </div>
                             <span className="text-xl font-bold text-white tracking-tight">
-                                Elite<span className="text-gray-400 font-medium">Assign</span>
+                                Assignment<span className="text-gray-400 font-medium">Bros</span>
                             </span>
                         </Link>
                         <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
@@ -86,8 +86,8 @@ export default function Footer() {
                                 <Mail size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <span className="block text-white mb-1">Email</span>
-                                    <a href="mailto:contact@eliteassign.com" className="hover:text-emerald-400 transition-colors duration-300">
-                                        contact@eliteassign.com
+                                    <a href="mailto:contact@assignmentbros.com" className="hover:text-emerald-400 transition-colors duration-300">
+                                        contact@assignmentbros.com
                                     </a>
                                 </div>
                             </li>
@@ -105,8 +105,8 @@ export default function Footer() {
 
             {/* Massive Text Background */}
             <div className="w-full relative flex justify-center items-end mt-8 mb-[-2%] select-none pointer-events-none">
-                <h1 className="text-[13vw] leading-none font-black tracking-tighter text-gray-800/60 uppercase">
-                    Elite<span className="text-emerald-900/40">Assign</span>
+                <h1 className="text-[10vw] leading-none font-black tracking-tighter text-gray-800/60 uppercase">
+                    Assignment<span className="text-emerald-900/40">Bros</span>
                 </h1>
             </div>
 
@@ -114,7 +114,7 @@ export default function Footer() {
             <div className="w-full border-t border-gray-800/80 bg-gray-900 relative z-10 py-6">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-gray-500 text-sm font-medium text-center md:text-left">
-                        &copy; {currentYear} EliteAssign. All rights reserved.
+                        &copy; {currentYear} AssignmentBros. All rights reserved.
                     </p>
                     <div className="flex items-center justify-center gap-4 sm:gap-6 text-sm font-medium text-gray-500">
                         <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Privacy Policy</Link>

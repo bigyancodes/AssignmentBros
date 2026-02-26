@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Elite Assignment Services - Professional Essays & Projects',
+  title: 'AssignmentBros - Professional Essays & Projects',
   description: 'Get an instant quote for your assignments, coding projects, and dissertations.',
 };
 
