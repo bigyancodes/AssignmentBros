@@ -7,8 +7,8 @@ export function LottieAnimation() {
 
     useEffect(() => {
         // Dynamic import to prevent SSR issues with dotlottie
-        import('@dotlottie/react-player').then((mod) => {
-            setLottieReact(() => mod.DotLottiePlayer);
+        import('@lottiefiles/dotlottie-react').then((mod) => {
+            setLottieReact(() => mod.DotLottieReact);
         }).catch(err => console.error("Failed to load Lottie player", err));
     }, []);
 
