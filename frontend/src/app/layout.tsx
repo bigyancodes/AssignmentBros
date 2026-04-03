@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import JsonLd from '@/components/JsonLd';
 import './globals.css';
 
 const inter = Inter({
@@ -8,19 +9,102 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
+const SITE_URL = 'https://assignmentbros.com';
+
 export const metadata: Metadata = {
-  title: 'AssignmentBros - Professional Essays & Projects',
-  description: 'Get an instant quote for your assignments, coding projects, and dissertations.',
+  metadataBase: new URL(SITE_URL),
+
+  title: {
+    default: 'AssignmentBros — Expert Assignment Help & Academic Writing Services',
+    template: '%s | AssignmentBros',
+  },
+
+  description:
+    'Get expert assignment help worldwide. Professional essay writing, coding projects, dissertations, research papers & thesis assistance. Plagiarism-free, on-time delivery. Trusted by 10,000+ students in Australia, Nepal, UK & US.',
+
+  keywords: [
+    'assignment help',
+    'essay writing service',
+    'academic writing',
+    'coding projects',
+    'dissertation help',
+    'research paper writing',
+    'thesis assistance',
+    'homework help',
+    'assignment writing service',
+    'college assignment help',
+    'university assignment help',
+    'online assignment help',
+    'programming assignment help',
+    'coursework help',
+    'assignment help Australia',
+    'assignment help Nepal',
+    'assignment help UK',
+    'assignment help USA',
+    'plagiarism free assignments',
+    'final year project help',
+    'AssignmentBros',
+  ],
+
+  authors: [{ name: 'AssignmentBros', url: SITE_URL }],
+  creator: 'AssignmentBros',
+  publisher: 'AssignmentBros',
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: 'AssignmentBros',
+    title: 'AssignmentBros — Expert Assignment Help & Academic Writing Services',
+    description:
+      'Professional essay writing, coding projects, dissertations & assignment help. Plagiarism-free, on-time delivery. Trusted by 10,000+ students worldwide.',
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'AssignmentBros — Stop stressing over your assignments',
+      },
+    ],
+  },
+
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AssignmentBros — Expert Assignment Help & Academic Writing Services',
+    description:
+      'Professional essay writing, coding projects & dissertation help. Plagiarism-free, on-time delivery. Trusted worldwide.',
+    images: [`${SITE_URL}/og-image.png`],
+  },
+
+  alternates: {
+    canonical: SITE_URL,
+  },
+
+  category: 'education',
 };
+
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html lang="en" className={inter.variable}>
       <body className={`${inter.className} min-h-screen antialiased bg-gray-50 selection:bg-brand-200 selection:text-brand-900`}>
+        <JsonLd />
         <main>
           {children}
         </main>
