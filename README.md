@@ -7,9 +7,9 @@
     A premium, high-performance frontend for an academic assignment help service.
     <br />
     <br />
-    <a href="https://github.com/bigyancodes/Assignment/issues">Report Bug</a>
+    <a href="https://github.com/bigyancodes/AssignmentBros/issues">Report Bug</a>
     ·
-    <a href="https://github.com/bigyancodes/Assignment/issues">Request Feature</a>
+    <a href="https://github.com/bigyancodes/AssignmentBros/issues">Request Feature</a>
   </p>
 </div>
 
@@ -53,11 +53,11 @@ Make sure you have Node.js installed on your machine.
 
 1. Clone the repository
    ```sh
-   git clone https://github.com/bigyancodes/Assignment.git
+   git clone https://github.com/bigyancodes/AssignmentBros.git
    ```
 2. Navigate to the frontend directory
    ```sh
-   cd Assignment/frontend
+   cd AssignmentBros/frontend
    ```
 3. Install NPM packages
    ```sh
