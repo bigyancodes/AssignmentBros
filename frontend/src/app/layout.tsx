@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    'Get expert assignment help worldwide. Professional essay writing, coding projects, dissertations, research papers & thesis assistance. Plagiarism-free, on-time delivery. Trusted by 10,000+ students in Australia, Nepal, UK & US.',
+    'Get expert assignment help worldwide. Professional essay writing, coding projects, dissertations, research papers & thesis assistance. Plagiarism-free, on-time delivery. Trusted by students in Australia, Nepal, UK & US.',
 
   keywords: [
     'assignment help',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     siteName: 'AssignmentBros',
     title: 'AssignmentBros — Expert Assignment Help & Academic Writing Services',
     description:
-      'Professional essay writing, coding projects, dissertations & assignment help. Plagiarism-free, on-time delivery. Trusted by 10,000+ students worldwide.',
+      'Professional essay writing, coding projects, dissertations & assignment help. Plagiarism-free, on-time delivery. Trusted by students worldwide.',
     images: [
       {
         url: `${SITE_URL}/og-image.png`,
