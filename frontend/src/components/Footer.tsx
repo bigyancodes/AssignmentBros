@@ -14,7 +14,7 @@ export default function Footer() {
                     <div className="space-y-6">
                         <Link href="/" className="inline-flex items-center gap-2 group">
                             <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-emerald-500/20 group-hover:bg-emerald-400 transition-colors">
-                                E
+                                A
                             </div>
                             <span className="text-xl font-bold text-white tracking-tight">
                                 Assignment<span className="text-gray-400 font-medium">Bros</span>
