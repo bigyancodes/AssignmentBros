@@ -603,7 +603,22 @@ export default function Home() {
               <h3 className="text-lg font-bold text-gray-900 mb-1">Send Us a Message</h3>
               <p className="text-gray-500 text-xs mb-5">We&apos;ll get back to you shortly.</p>
 
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form
+                className="space-y-4"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const data = new FormData(e.currentTarget);
+                  const lines = [
+                    `Hi AssignmentBros, I'm ${data.get("name")}.`,
+                    `Email: ${data.get("email")}`,
+                    data.get("subject") ? `Subject: ${data.get("subject")}` : null,
+                    "",
+                    String(data.get("message") ?? ""),
+                  ].filter((line) => line !== null);
+                  const url = `https://wa.me/${AGENCY_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+                  window.open(url, "_blank", "noopener,noreferrer");
+                }}
+              >
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-semibold text-gray-700 mb-1.5">Full Name</label>
