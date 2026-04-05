@@ -609,7 +609,10 @@ export default function Home() {
                     <label htmlFor="contact-name" className="block text-xs font-semibold text-gray-700 mb-1.5">Full Name</label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
+                      autoComplete="name"
+                      required
                       placeholder="John Doe"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-all"
                     />
@@ -618,7 +621,10 @@ export default function Home() {
                     <label htmlFor="contact-email" className="block text-xs font-semibold text-gray-700 mb-1.5">Email</label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
+                      autoComplete="email"
+                      required
                       placeholder="john@university.edu"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-all"
                     />
@@ -629,6 +635,7 @@ export default function Home() {
                   <label htmlFor="contact-subject" className="block text-xs font-semibold text-gray-700 mb-1.5">Subject</label>
                   <input
                     id="contact-subject"
+                    name="subject"
                     type="text"
                     placeholder="e.g. Need help with Nursing Assignment"
                     className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-all"
@@ -639,6 +646,8 @@ export default function Home() {
                   <label htmlFor="contact-message" className="block text-xs font-semibold text-gray-700 mb-1.5">Message</label>
                   <textarea
                     id="contact-message"
+                    name="message"
+                    required
                     rows={3}
                     placeholder="Subject, deadline, word count, special requirements..."
                     className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 bg-white text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-all resize-none"
