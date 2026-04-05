@@ -105,9 +105,9 @@ export default function Footer() {
 
             {/* Massive Text Background */}
             <div className="w-full relative flex justify-center items-end mt-8 mb-[-2%] select-none pointer-events-none">
-                <h1 className="text-[10vw] leading-none font-black tracking-tighter text-gray-800/60 uppercase">
+                <div aria-hidden="true" className="text-[10vw] leading-none font-black tracking-tighter text-gray-800/60 uppercase">
                     Assignment<span className="text-emerald-900/40">Bros</span>
-                </h1>
+                </div>
             </div>
 
             {/* Bottom Legal Bar */}
