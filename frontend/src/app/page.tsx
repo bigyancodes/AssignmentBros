@@ -49,10 +49,10 @@ export default function Home() {
   const mainRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let ctx: any;
-    let timeoutId: NodeJS.Timeout;
+    let ctx: { revert: () => void } | undefined;
+    let refreshId: ReturnType<typeof setTimeout> | undefined;
 
-    timeoutId = setTimeout(async () => {
+    const timeoutId = setTimeout(async () => {
       const gsapModule = await import("gsap");
       const scrollTriggerModule = await import("gsap/ScrollTrigger");
       const gsap = gsapModule.default;
@@ -149,11 +149,12 @@ export default function Home() {
         }
       }, mainRef);
 
-      setTimeout(() => ScrollTrigger.refresh(), 1000);
+      refreshId = setTimeout(() => ScrollTrigger.refresh(), 1000);
     }, 500);
 
     return () => {
       clearTimeout(timeoutId);
+      if (refreshId) clearTimeout(refreshId);
       ctx?.revert();
     };
   }, []);
