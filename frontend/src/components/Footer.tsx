@@ -58,7 +58,7 @@ export default function Footer() {
                     <div>
                         <h3 className="text-white font-bold mb-6 tracking-wide">Top Services</h3>
                         <ul className="space-y-4">
-                            {['Assignment Writing', 'Programming Projects', 'Essay Writing', 'Dissertation Help', 'Online Exam Support'].map((item) => (
+                            {['Assignment Writing', 'Final Year Projects', 'Research & Thesis', 'Coding Projects', 'Editing & Proofreading'].map((item) => (
                                 <li key={item}>
                                     <Link href="#services" className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
                                         <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
