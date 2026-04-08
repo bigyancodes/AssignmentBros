@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Menu, X, Sparkles } from "lucide-react";
 
 const AGENCY_WHATSAPP_NUMBER = "9779800000000";
@@ -33,14 +34,14 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16 lg:h-20">
                     {/* Logo / Brand */}
-                    <a href="/" className="flex items-center gap-2 group">
+                    <Link href="/" className="flex items-center gap-2 group">
                         <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center group-hover:bg-gray-800 transition-colors">
                             <span className="text-white font-bold text-sm">A</span>
                         </div>
                         <span className="text-lg font-bold text-gray-900 tracking-tight">
                             Assignment<span className="text-gray-400 font-normal">Bros</span>
                         </span>
-                    </a>
+                    </Link>
 
                     {/* Desktop Nav Links */}
                     <div className="hidden lg:flex items-center gap-1">
