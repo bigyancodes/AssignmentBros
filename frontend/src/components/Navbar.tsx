@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Sparkles } from "lucide-react";
-
-const AGENCY_WHATSAPP_NUMBER = "9779800000000";
+import { whatsappLink } from "@/config/site";
 
 const navLinks = [
     { label: "Home", href: "#" },
@@ -59,7 +58,7 @@ export default function Navbar() {
                     {/* Desktop CTA */}
                     <div className="hidden lg:flex items-center gap-3">
                         <a
-                            href={`https://wa.me/${AGENCY_WHATSAPP_NUMBER}`}
+                            href={whatsappLink()}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 hover:-translate-y-px shadow-sm"
@@ -100,7 +99,7 @@ export default function Navbar() {
                     </div>
                     <div className="mt-4 px-4">
                         <a
-                            href={`https://wa.me/${AGENCY_WHATSAPP_NUMBER}`}
+                            href={whatsappLink()}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white w-full py-3 rounded-lg font-semibold text-sm transition-all"
