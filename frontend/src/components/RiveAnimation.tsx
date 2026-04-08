@@ -4,7 +4,7 @@ import { useRive, Layout, Fit, Alignment } from "@rive-app/react-canvas";
 
 export default function RiveAnimation() {
     const { RiveComponent } = useRive({
-        src: "/hard-at-work.riv",
+        src: "/animations/hard-at-work.riv",
         stateMachines: "State Machine 1",
         autoplay: true,
         layout: new Layout({

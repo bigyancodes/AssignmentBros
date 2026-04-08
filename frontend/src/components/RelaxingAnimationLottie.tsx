@@ -13,7 +13,7 @@ export default function RelaxingAnimationLottie() {
         }).catch(err => console.error("Failed to load Lottie", err));
 
         // Load the animation JSON data
-        fetch('/Relaxing Animation.json')
+        fetch('/animations/relaxing.json')
             .then(res => res.json())
             .then(data => setAnimationData(data))
             .catch(err => console.error("Failed to load animation data", err));

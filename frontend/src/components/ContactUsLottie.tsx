@@ -11,7 +11,7 @@ export default function ContactUsLottie() {
             setLottie(() => mod.default);
         }).catch(err => console.error("Failed to load Lottie", err));
 
-        fetch('/Contact Us.json')
+        fetch('/animations/contact-us.json')
             .then(res => res.json())
             .then(data => setAnimationData(data))
             .catch(err => console.error("Failed to load animation data", err));

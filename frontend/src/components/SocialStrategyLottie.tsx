@@ -13,7 +13,7 @@ export default function SocialStrategyLottie() {
         }).catch(err => console.error("Failed to load Lottie", err));
 
         // Load the animation JSON data
-        fetch('/Exams Preparation.json')
+        fetch('/animations/exam-preparation.json')
             .then(res => res.json())
             .then(data => setAnimationData(data))
             .catch(err => console.error("Failed to load animation data", err));
