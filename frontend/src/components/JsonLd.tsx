@@ -1,32 +1,34 @@
+import { siteConfig, whatsappLink } from '@/config/site';
+
 export default function JsonLd() {
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'AssignmentBros',
-    url: 'https://assignmentbros.com',
-    logo: 'https://assignmentbros.com/favicon.ico',
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/favicon.ico`,
     description:
       'Professional academic writing service offering expert-crafted essays, coding projects, dissertations, and assignment help worldwide.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      email: 'contact@assignmentbros.com',
+      email: siteConfig.email,
       availableLanguage: ['English'],
       areaServed: ['AU', 'NP', 'GB', 'US', 'EU', 'AE'],
     },
     sameAs: [
-      'https://wa.me/9779800000000',
+      whatsappLink(),
     ],
   };
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
-    name: 'AssignmentBros',
-    url: 'https://assignmentbros.com',
+    name: siteConfig.name,
+    url: siteConfig.url,
     description:
       'Expert assignment help for students in Australia, Nepal, UK, US, Europe, and Middle East. Essays, coding projects, dissertations & more.',
-    email: 'contact@assignmentbros.com',
+    email: siteConfig.email,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: [
@@ -147,13 +149,13 @@ export default function JsonLd() {
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'AssignmentBros',
-    url: 'https://assignmentbros.com',
+    name: siteConfig.name,
+    url: siteConfig.url,
     description:
       'Professional assignment help and academic writing services for students worldwide.',
     publisher: {
       '@type': 'Organization',
-      name: 'AssignmentBros',
+      name: siteConfig.name,
     },
   };
 
