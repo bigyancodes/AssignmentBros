@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Twitter, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
+import { siteConfig, whatsappLink } from "@/config/site";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -77,8 +78,8 @@ export default function Footer() {
                                 <Phone size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <span className="block text-white mb-1">WhatsApp</span>
-                                    <a href="https://wa.me/9779800000000" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors duration-300">
-                                        +977 980 0000 000
+                                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors duration-300">
+                                        {siteConfig.whatsapp.display}
                                     </a>
                                 </div>
                             </li>
@@ -86,8 +87,8 @@ export default function Footer() {
                                 <Mail size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <span className="block text-white mb-1">Email</span>
-                                    <a href="mailto:contact@assignmentbros.com" className="hover:text-emerald-400 transition-colors duration-300">
-                                        contact@assignmentbros.com
+                                    <a href={`mailto:${siteConfig.email}`} className="hover:text-emerald-400 transition-colors duration-300">
+                                        {siteConfig.email}
                                     </a>
                                 </div>
                             </li>
@@ -95,7 +96,7 @@ export default function Footer() {
                                 <MapPin size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <span className="block text-white mb-1">Location</span>
-                                    <span>Kathmandu, Nepal<br />Serving globally (AU, UK, US)</span>
+                                    <span>{siteConfig.location}<br />Serving globally (AU, UK, US)</span>
                                 </div>
                             </li>
                         </ul>
