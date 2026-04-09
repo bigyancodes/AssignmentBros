@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import JsonLd from '@/components/JsonLd';
+import { siteConfig } from '@/config/site';
 import './globals.css';
 
 const inter = Inter({
@@ -9,7 +10,7 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const SITE_URL = 'https://assignmentbros.com';
+const SITE_URL = siteConfig.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
