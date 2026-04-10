@@ -4,14 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Sparkles } from "lucide-react";
 import { whatsappLink } from "@/config/site";
-
-const navLinks = [
-    { label: "Home", href: "#" },
-    { label: "Services", href: "#services" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "Reviews", href: "#reviews" },
-    { label: "FAQ", href: "#faq" },
-];
+import { navLinks } from "@/data/navigation";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
