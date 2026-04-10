@@ -159,7 +159,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div ref={mainRef} className="min-h-screen bg-white text-gray-900 font-sans">
+    <div ref={mainRef} id="top" className="min-h-screen bg-white text-gray-900 font-sans">
       <Navbar />
 
       {/* ── Hero Section ── */}
