@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import CountryTabs from "@/components/CountryTabs";
 import Footer from "@/components/Footer";
+import { siteConfig, whatsappLink } from "@/config/site";
 
 const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
   ssr: false,
@@ -42,8 +43,6 @@ const ContactUsAnimation = dynamic(() => import("@/components/ContactUsLottie"),
     </div>
   ),
 });
-
-const AGENCY_WHATSAPP_NUMBER = "9779800000000";
 
 export default function Home() {
   const mainRef = useRef<HTMLDivElement>(null);
@@ -201,7 +200,7 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row items-start gap-4 mb-10 animate-slide-up" style={{ animationDelay: "0.2s" }}>
                 <a
-                  href={`https://wa.me/${AGENCY_WHATSAPP_NUMBER}`}
+                  href={whatsappLink()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative inline-flex items-center justify-center gap-2.5 bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold text-base transition-all duration-300 hover:-translate-y-0.5 shadow-lg w-full sm:w-auto"
@@ -212,7 +211,7 @@ export default function Home() {
                 </a>
 
                 <a
-                  href={`https://wa.me/${AGENCY_WHATSAPP_NUMBER}`}
+                  href={whatsappLink()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 text-gray-700 bg-white hover:bg-gray-50 px-8 py-4 rounded-xl font-semibold text-base border border-gray-200 transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
@@ -441,7 +440,7 @@ export default function Home() {
               </div>
 
               {/* Country Tabs */}
-              <CountryTabs countries={countries} whatsappNumber={AGENCY_WHATSAPP_NUMBER} />
+              <CountryTabs countries={countries} whatsappNumber={siteConfig.whatsapp.number} />
             </div>
           </section>
         );
@@ -615,8 +614,7 @@ export default function Home() {
                     "",
                     String(data.get("message") ?? ""),
                   ].filter((line) => line !== null);
-                  const url = `https://wa.me/${AGENCY_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-                  window.open(url, "_blank", "noopener,noreferrer");
+                  window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
                 }}
               >
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -690,7 +688,7 @@ export default function Home() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {/* WhatsApp */}
             <a
-              href={`https://wa.me/${AGENCY_WHATSAPP_NUMBER}`}
+              href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-3.5 p-4 rounded-xl bg-gray-900 text-white hover:-translate-y-0.5 transition-all duration-300 shadow-md hover:shadow-lg"
@@ -706,7 +704,7 @@ export default function Home() {
 
             {/* Email */}
             <a
-              href="mailto:contact@assignmentbros.com"
+              href={`mailto:${siteConfig.email}`}
               className="group flex items-center gap-3.5 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
             >
               <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-gray-900 flex items-center justify-center">
@@ -714,7 +712,7 @@ export default function Home() {
               </div>
               <div className="min-w-0">
                 <h3 className="text-sm font-bold text-gray-900">Email</h3>
-                <p className="text-emerald-600 text-xs font-semibold truncate">contact@assignmentbros.com</p>
+                <p className="text-emerald-600 text-xs font-semibold truncate">{siteConfig.email}</p>
               </div>
             </a>
 
