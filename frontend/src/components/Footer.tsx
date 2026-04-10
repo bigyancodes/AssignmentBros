@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Twitter, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
 import { siteConfig, whatsappLink } from "@/config/site";
+import { navLinks } from "@/data/navigation";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -44,11 +45,11 @@ export default function Footer() {
                     <div>
                         <h3 className="text-white font-bold mb-6 tracking-wide">Quick Links</h3>
                         <ul className="space-y-4">
-                            {['Home', 'Services', 'How It Works', 'Reviews', 'FAQ'].map((item) => (
-                                <li key={item}>
-                                    <Link href={`#${item.toLowerCase().replaceAll(' ', '-')}`} className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
+                            {navLinks.map((link) => (
+                                <li key={link.label}>
+                                    <Link href={link.href} className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
                                         <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                                        {item}
+                                        {link.label}
                                     </Link>
                                 </li>
                             ))}
