@@ -15,11 +15,6 @@ const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
   loading: () => <Spinner className="w-full h-full min-h-[350px]" />,
 });
 
-const SocialStrategyAnimation = dynamic(() => import("@/components/SocialStrategyLottie"), {
-  ssr: false,
-  loading: () => <Spinner />,
-});
-
 const ContactUsAnimation = dynamic(() => import("@/components/ContactUsLottie"), {
   ssr: false,
   loading: () => <Spinner className="w-full h-[300px]" />,
@@ -543,7 +538,12 @@ export default function Home() {
             </div>
 
             <div id="strategy-anim" className="order-1 lg:order-2 flex justify-center items-center w-full pointer-events-none will-change-transform">
-              <SocialStrategyAnimation />
+              <LottiePlayer
+                src="/animations/exam-preparation.json"
+                className="w-[140%] lg:w-[160%] -mr-[20%] lg:-mr-[30%]"
+                placeholderClassName="w-full min-h-[500px]"
+                preserveAspectRatio="xMidYMid slice"
+              />
             </div>
           </div>
         </div>
