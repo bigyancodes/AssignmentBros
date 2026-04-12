@@ -7,16 +7,12 @@ import Navbar from "@/components/Navbar";
 import CountryTabs from "@/components/CountryTabs";
 import Footer from "@/components/Footer";
 import Spinner from "@/components/ui/Spinner";
+import LottiePlayer from "@/components/LottiePlayer";
 import { siteConfig, whatsappLink } from "@/config/site";
 
 const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
   ssr: false,
   loading: () => <Spinner className="w-full h-full min-h-[350px]" />,
-});
-
-const RelaxingAnimation = dynamic(() => import("@/components/RelaxingAnimationLottie"), {
-  ssr: false,
-  loading: () => <Spinner tone="emerald" />,
 });
 
 const SocialStrategyAnimation = dynamic(() => import("@/components/SocialStrategyLottie"), {
@@ -439,7 +435,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div id="relax-anim" className="order-1 flex justify-center items-center w-full pointer-events-none will-change-transform">
-              <RelaxingAnimation />
+              <LottiePlayer
+                src="/animations/relaxing.json"
+                className="w-[140%] lg:w-[160%] -ml-[20%] lg:-ml-[30%]"
+                placeholderClassName="w-full min-h-[500px]"
+              />
             </div>
 
             <div className="order-2 max-w-xl">
