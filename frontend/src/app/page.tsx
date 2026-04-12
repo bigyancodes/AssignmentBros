@@ -6,42 +6,27 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import CountryTabs from "@/components/CountryTabs";
 import Footer from "@/components/Footer";
+import Spinner from "@/components/ui/Spinner";
 import { siteConfig, whatsappLink } from "@/config/site";
 
 const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
   ssr: false,
-  loading: () => (
-    <div className="w-full h-full min-h-[350px] flex items-center justify-center">
-      <div className="w-10 h-10 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
-    </div>
-  ),
+  loading: () => <Spinner className="w-full h-full min-h-[350px]" />,
 });
 
 const RelaxingAnimation = dynamic(() => import("@/components/RelaxingAnimationLottie"), {
   ssr: false,
-  loading: () => (
-    <div className="w-full h-[400px] flex items-center justify-center">
-      <div className="w-10 h-10 border-2 border-emerald-300 border-t-emerald-600 rounded-full animate-spin" />
-    </div>
-  ),
+  loading: () => <Spinner tone="emerald" />,
 });
 
 const SocialStrategyAnimation = dynamic(() => import("@/components/SocialStrategyLottie"), {
   ssr: false,
-  loading: () => (
-    <div className="w-full h-[400px] flex items-center justify-center">
-      <div className="w-10 h-10 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
-    </div>
-  ),
+  loading: () => <Spinner />,
 });
 
 const ContactUsAnimation = dynamic(() => import("@/components/ContactUsLottie"), {
   ssr: false,
-  loading: () => (
-    <div className="w-full h-[300px] flex items-center justify-center">
-      <div className="w-10 h-10 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
-    </div>
-  ),
+  loading: () => <Spinner className="w-full h-[300px]" />,
 });
 
 export default function Home() {
