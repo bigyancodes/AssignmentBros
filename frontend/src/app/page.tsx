@@ -15,11 +15,6 @@ const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
   loading: () => <Spinner className="w-full h-full min-h-[350px]" />,
 });
 
-const ContactUsAnimation = dynamic(() => import("@/components/ContactUsLottie"), {
-  ssr: false,
-  loading: () => <Spinner className="w-full h-[300px]" />,
-});
-
 export default function Home() {
   const mainRef = useRef<HTMLDivElement>(null);
 
@@ -578,7 +573,12 @@ export default function Home() {
             {/* Left — Lottie Animation */}
             <div className="hidden lg:flex items-start justify-center pointer-events-none pt-4">
               <div className="w-full max-w-[440px]">
-                <ContactUsAnimation />
+                <LottiePlayer
+                  src="/animations/contact-us.json"
+                  className="w-full max-w-[420px] mx-auto"
+                  placeholderClassName="w-full min-h-[350px]"
+                  preserveAspectRatio="xMidYMid slice"
+                />
               </div>
             </div>
 
