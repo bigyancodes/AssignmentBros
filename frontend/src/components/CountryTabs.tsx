@@ -2,20 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { CheckCircle, ArrowRight, Sparkles } from "lucide-react";
-
-interface CountryStat {
-    value: string;
-    label: string;
-}
-
-interface Country {
-    id: string;
-    flagUrl: string;
-    title: string;
-    description: string;
-    programs: string[];
-    stats: CountryStat[];
-}
+import type { Country } from "@/data/countries";
 
 interface CountryTabsProps {
     readonly countries: Country[];
