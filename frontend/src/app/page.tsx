@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowRight, BookOpen, CheckCircle, Clock, Code, FileText, Globe, GraduationCap, Mail, MapPin, MessageCircle, PenTool, Phone, Search, Send, Shield, Sparkles, Users, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle, Clock, Globe, Mail, MapPin, MessageCircle, Phone, Send, Shield, Sparkles, Users, Zap } from "lucide-react";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import CountryTabs from "@/components/CountryTabs";
@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import Spinner from "@/components/ui/Spinner";
 import LottiePlayer from "@/components/LottiePlayer";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import Services from "@/components/sections/Services";
 import { siteConfig, whatsappLink } from "@/config/site";
 
 const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
@@ -226,111 +227,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Services Section ── */}
-      <section id="services" className="relative py-28 lg:py-36 overflow-hidden" style={{ background: "linear-gradient(180deg, #f8fafb 0%, #f1f5f4 100%)" }}>
-        {/* Decorative blurs — matching site pattern */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-50/50 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-50/30 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3 pointer-events-none" />
-        <div
-          className="absolute inset-0 opacity-[0.35] pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <div className="text-center mb-16 lg:mb-20">
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-gray-900 mb-6 shadow-sm">
-              <Sparkles size={12} className="text-emerald-400" />
-              <span className="text-xs font-bold text-white tracking-wider uppercase">
-                What We Do Best
-              </span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5 text-gray-900 leading-[1.15]">
-              Services{" "}
-              <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">We Offer</span>
-            </h2>
-            <p className="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              Comprehensive academic support for all your educational needs — delivered with guaranteed quality, confidentiality, and precision.
-            </p>
-          </div>
-
-          {/* Services Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            {[
-              {
-                icon: FileText,
-                title: "Assignment Writing",
-                subtitle: "Essays, Case Studies, Coursework & Research Papers",
-                features: ["APA/MLA Format", "Plagiarism-Free", "Expert Writers"],
-              },
-              {
-                icon: GraduationCap,
-                title: "Final Year Projects",
-                subtitle: "BSc, BIT, BBA, MBA & Engineering Projects",
-                features: ["Complete Documentation", "Code Implementation", "Presentation Support"],
-              },
-              {
-                icon: Search,
-                title: "Research & Thesis",
-                subtitle: "Proposal to full draft with methodology",
-                features: ["Literature Review", "Data Analysis", "Citation Formatting"],
-              },
-              {
-                icon: Code,
-                title: "Coding Projects",
-                subtitle: "Python, Java, C++, Web Dev & Mobile Apps",
-                features: ["Clean Code", "Documentation", "Testing Included"],
-              },
-              {
-                icon: BookOpen,
-                title: "Report Writing",
-                subtitle: "Professional academic & field reports",
-                features: ["Professional Format", "Data Visualization", "Executive Summary"],
-              },
-              {
-                icon: PenTool,
-                title: "Editing & Proofreading",
-                subtitle: "Grammar, structure & clarity improvement",
-                features: ["Grammar Check", "Structure Review", "Clarity Enhancement"],
-              },
-            ].map((service) => (
-              <div
-                key={service.title}
-                className="group glass-panel rounded-2xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300"
-              >
-                {/* Icon — gray-900 bg with emerald icon, matching Strategy section */}
-                <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-gray-900 mb-5">
-                  <service.icon size={20} className="text-emerald-400" />
-                </div>
-
-                {/* Title & Subtitle */}
-                <h3 className="text-[17px] font-bold text-gray-900 mb-1.5">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-                  {service.subtitle}
-                </p>
-
-                {/* Features */}
-                <div className="space-y-2.5">
-                  {service.features.map((feature) => (
-                    <div key={feature} className="flex items-center gap-2.5">
-                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
-                        <CheckCircle size={11} className="text-emerald-600" />
-                      </div>
-                      <span className="text-sm text-gray-600 font-medium">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Services />
 
       {/* ── Assignment Help Worldwide ── */}
       {(() => {
