@@ -8,6 +8,7 @@ import LottiePlayer from "@/components/LottiePlayer";
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import Worldwide from "@/components/sections/Worldwide";
+import Relax from "@/components/sections/Relax";
 import { siteConfig, whatsappLink } from "@/config/site";
 
 export default function Home() {
@@ -134,65 +135,7 @@ export default function Home() {
 
       <Worldwide />
 
-      {/* ── Section 2: Relax & Unwind ── */}
-      <section id="relax-section" className="relative py-28 lg:py-36 overflow-hidden" style={{ background: "linear-gradient(180deg, #f8fafb 0%, #f1f5f4 100%)" }}>
-        <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-50/50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-80 h-80 bg-emerald-50/30 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div id="relax-anim" className="order-1 flex justify-center items-center w-full pointer-events-none will-change-transform">
-              <LottiePlayer
-                src="/animations/relaxing.json"
-                className="w-[140%] lg:w-[160%] -ml-[20%] lg:-ml-[30%]"
-                placeholderClassName="w-full min-h-[500px]"
-              />
-            </div>
-
-            <div className="order-2 max-w-xl">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200/60 mb-6 shadow-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="text-xs font-bold text-emerald-700 tracking-wider uppercase">
-                  Your Peace of Mind
-                </span>
-              </div>
-
-              <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-6 text-gray-900 leading-[1.15]">
-                Leave your work <br className="hidden sm:block" />
-                <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">in our hands.</span>
-              </h2>
-
-              <p className="text-base sm:text-lg text-gray-500 mb-8 leading-relaxed">
-                Once you hand over your requirements, our experts take complete ownership. From initial research to the final polished draft, we ensure every detail meets your standards—leaving you free to relax and catch your breath.
-              </p>
-
-              <div className="space-y-5 mb-10">
-                <div className="flex items-start gap-3.5">
-                  <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center mt-0.5">
-                    <CheckCircle size={15} className="text-emerald-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 text-sm">Guaranteed Quality</h4>
-                    <p className="text-sm text-gray-500 leading-relaxed">Every piece of work goes through rigorous quality checks.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3.5">
-                  <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center mt-0.5">
-                    <Clock size={15} className="text-emerald-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 text-sm">Always on Schedule</h4>
-                    <p className="text-sm text-gray-500 leading-relaxed">We respect your deadlines so you never have to worry about late submissions.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Relax />
 
       {/* ── Section 3: Exam Preparation ── */}
       <section id="strategy-section" className="relative py-28 lg:py-36 bg-white overflow-hidden">
