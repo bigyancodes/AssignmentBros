@@ -2,20 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowRight, CheckCircle, Clock, Mail, MapPin, MessageCircle, Phone, Send, Shield, Sparkles, Users, Zap } from "lucide-react";
-import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Spinner from "@/components/ui/Spinner";
 import LottiePlayer from "@/components/LottiePlayer";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import Worldwide from "@/components/sections/Worldwide";
 import { siteConfig, whatsappLink } from "@/config/site";
-
-const RiveAnimation = dynamic(() => import("@/components/RiveAnimation"), {
-  ssr: false,
-  loading: () => <Spinner className="w-full h-full min-h-[350px]" />,
-});
 
 export default function Home() {
   const mainRef = useRef<HTMLDivElement>(null);
@@ -135,97 +128,7 @@ export default function Home() {
     <div ref={mainRef} id="top" className="min-h-screen bg-white text-gray-900 font-sans">
       <Navbar />
 
-      {/* ── Hero Section ── */}
-      <section className="relative min-h-screen flex items-center pt-24 pb-20 lg:pt-0 lg:pb-0">
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <div
-            className="absolute inset-0 opacity-[0.4]"
-            style={{
-              backgroundImage:
-                "linear-gradient(#f0f0f0 1px, transparent 1px), linear-gradient(90deg, #f0f0f0 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <div className="max-w-xl order-2 lg:order-1 mt-10 lg:mt-0">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-100 mb-6 animate-fade-in shadow-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="text-xs font-bold text-emerald-700 tracking-wider">
-                  AVAILABLE 24/7 FOR NEW PROJECTS
-                </span>
-              </div>
-
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1] animate-slide-up text-gray-900">
-                <span className="block">Stop stressing</span>
-                <span className="block">over your</span>
-                <span className="block">assignments.</span>
-              </h1>
-
-              <p className="text-lg text-gray-500 mb-10 leading-relaxed max-w-lg animate-slide-up" style={{ animationDelay: "0.1s" }}>
-                Expert-crafted essays, coding projects, and dissertations — delivered on time, every time. Guaranteed plagiarism-free.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-start gap-4 mb-10 animate-slide-up" style={{ animationDelay: "0.2s" }}>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative inline-flex items-center justify-center gap-2.5 bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold text-base transition-all duration-300 hover:-translate-y-0.5 shadow-lg w-full sm:w-auto"
-                >
-                  <Sparkles size={18} className="opacity-70" />
-                  Get Free Quote
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                </a>
-
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 text-gray-700 bg-white hover:bg-gray-50 px-8 py-4 rounded-xl font-semibold text-base border border-gray-200 transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
-                >
-                  <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
-                  WhatsApp Us
-                </a>
-              </div>
-
-              <div className="flex flex-wrap gap-6 animate-slide-up" style={{ animationDelay: "0.3s" }}>
-                <div className="flex items-center gap-2 text-gray-500 text-sm font-medium">
-                  <div className="flex items-center justify-center w-5 h-5 rounded-full bg-gray-100 text-gray-500">
-                    <Shield size={12} />
-                  </div>
-                  <span>Zero Plagiarism</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-500 text-sm font-medium">
-                  <div className="flex items-center justify-center w-5 h-5 rounded-full bg-gray-100 text-gray-500">
-                    <Clock size={12} />
-                  </div>
-                  <span>On-Time Delivery</span>
-                </div>
-                <div className="flex items-center gap-2 text-gray-500 text-sm font-medium">
-                  <div className="flex items-center justify-center w-5 h-5 rounded-full bg-gray-100 text-gray-500">
-                    <CheckCircle size={12} />
-                  </div>
-                  <span>Expert Writers</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="order-1 lg:order-2 flex items-center justify-center relative animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <div className="relative w-full aspect-square flex items-center justify-center">
-                <div className="relative w-full h-full z-10">
-                  <RiveAnimation />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <Services />
 
