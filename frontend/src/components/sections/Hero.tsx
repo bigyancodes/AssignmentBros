@@ -12,7 +12,7 @@ const trustHighlights = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center pt-24 pb-20 lg:pt-0 lg:pb-0">
+    <section className="relative min-h-[85vh] lg:min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-24">
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
           className="absolute inset-0 opacity-[0.4]"
@@ -25,22 +25,22 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="max-w-xl order-2 lg:order-1 mt-10 lg:mt-0">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+          <div className="max-w-xl mx-auto lg:mx-0 text-center lg:text-left order-2 lg:order-1 mt-4 sm:mt-8 lg:mt-0">
             <SectionBadge
               label="Available 24/7 for New Projects"
               variant="light"
               className="mb-6 animate-fade-in"
             />
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1] animate-slide-up text-gray-900">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-5 sm:mb-6 leading-[1.1] animate-slide-up text-gray-900">
               <span className="block">Stop stressing</span>
               <span className="block">over your</span>
               <span className="block">assignments.</span>
             </h1>
 
             <p
-              className="text-lg text-gray-500 mb-10 leading-relaxed max-w-lg animate-slide-up"
+              className="text-base sm:text-lg text-gray-500 mb-8 sm:mb-10 leading-relaxed max-w-lg mx-auto lg:mx-0 animate-slide-up"
               style={{ animationDelay: "0.1s" }}
             >
               Expert-crafted essays, coding projects, and dissertations — delivered on time, every time. Guaranteed
