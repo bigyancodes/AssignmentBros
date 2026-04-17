@@ -48,14 +48,14 @@ export default function Hero() {
             </p>
 
             <div
-              className="flex flex-col sm:flex-row items-start gap-4 mb-10 animate-slide-up"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-8 sm:mb-10 animate-slide-up"
               style={{ animationDelay: "0.2s" }}
             >
               <a
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center gap-2.5 bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold text-base transition-all duration-300 hover:-translate-y-0.5 shadow-lg w-full sm:w-auto"
+                className="group relative inline-flex items-center justify-center gap-2.5 bg-gray-900 hover:bg-gray-800 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5 shadow-lg w-full sm:w-auto"
               >
                 <Sparkles size={18} className="opacity-70" />
                 Get Free Quote
@@ -66,14 +66,17 @@ export default function Hero() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 text-gray-700 bg-white hover:bg-gray-50 px-8 py-4 rounded-xl font-semibold text-base border border-gray-200 transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2.5 text-gray-700 bg-white hover:bg-gray-50 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-semibold text-sm sm:text-base border border-gray-200 transition-all duration-300 hover:-translate-y-0.5 w-full sm:w-auto"
               >
                 <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
                 WhatsApp Us
               </a>
             </div>
 
-            <div className="flex flex-wrap gap-6 animate-slide-up" style={{ animationDelay: "0.3s" }}>
+            <div
+              className="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-3 sm:gap-6 animate-slide-up"
+              style={{ animationDelay: "0.3s" }}
+            >
               {trustHighlights.map(({ icon: Icon, label }) => (
                 <div key={label} className="flex items-center gap-2 text-gray-500 text-sm font-medium">
                   <div className="flex items-center justify-center w-5 h-5 rounded-full bg-gray-100 text-gray-500">
