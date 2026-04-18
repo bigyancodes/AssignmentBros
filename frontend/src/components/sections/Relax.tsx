@@ -19,29 +19,29 @@ export default function Relax() {
   return (
     <section
       id="relax-section"
-      className="relative py-28 lg:py-36 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 overflow-hidden"
       style={{ background: "linear-gradient(180deg, #f8fafb 0%, #f1f5f4 100%)" }}
     >
       <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-50/50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-emerald-50/30 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-20 items-center">
           <div
             id="relax-anim"
             className="order-1 flex justify-center items-center w-full pointer-events-none will-change-transform"
           >
             <LottiePlayer
               src="/animations/relaxing.json"
-              className="w-[140%] lg:w-[160%] -ml-[20%] lg:-ml-[30%]"
-              placeholderClassName="w-full min-h-[500px]"
+              className="w-full max-w-[380px] sm:max-w-[460px] lg:max-w-none lg:w-[150%] lg:-ml-[25%]"
+              placeholderClassName="w-full min-h-[280px] sm:min-h-[380px] lg:min-h-[480px]"
             />
           </div>
 
-          <div className="order-2 max-w-xl">
+          <div className="order-2 max-w-xl mx-auto lg:mx-0">
             <SectionBadge label="Your Peace of Mind" variant="light" />
 
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-6 text-gray-900 leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-5 sm:mb-6 text-gray-900 leading-[1.15]">
               Leave your work <br className="hidden sm:block" />
               <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
                 in our hands.
@@ -54,7 +54,7 @@ export default function Relax() {
               breath.
             </p>
 
-            <div className="space-y-5 mb-10">
+            <div className="space-y-4 sm:space-y-5 mb-2 lg:mb-10">
               {relaxHighlights.map(({ icon: Icon, title, description }) => (
                 <div key={title} className="flex items-start gap-3.5">
                   <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center mt-0.5">
