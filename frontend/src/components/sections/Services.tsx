@@ -6,7 +6,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative py-28 lg:py-36 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 overflow-hidden"
       style={{ background: "linear-gradient(180deg, #f8fafb 0%, #f1f5f4 100%)" }}
     >
       {/* Decorative blurs */}
@@ -30,11 +30,11 @@ export default function Services() {
           description="Comprehensive academic support for all your educational needs — delivered with guaranteed quality, confidentiality, and precision."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
           {services.map((service) => (
             <div
               key={service.title}
-              className="group glass-panel rounded-2xl p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300"
+              className="group glass-panel rounded-2xl p-5 sm:p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300"
             >
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-gray-900 mb-5">
                 <service.icon size={20} className="text-emerald-400" />
