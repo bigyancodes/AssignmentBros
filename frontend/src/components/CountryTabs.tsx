@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { CheckCircle, ArrowRight, Sparkles } from "lucide-react";
 import type { Country } from "@/data/countries";
 
@@ -69,12 +70,13 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
                                     }}
                                 />
                             )}
-                            <div className={`w-7 h-5 rounded overflow-hidden flex-shrink-0 ring-1 ${isActive ? "ring-white/20" : "ring-gray-200"}`}>
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                            <div className={`relative w-7 h-5 rounded overflow-hidden flex-shrink-0 ring-1 ${isActive ? "ring-white/20" : "ring-gray-200"}`}>
+                                <Image
                                     src={country.flagUrl}
                                     alt={`${country.title} flag`}
-                                    className="w-full h-full object-cover"
+                                    fill
+                                    sizes="28px"
+                                    className="object-cover"
                                 />
                             </div>
                             <span className="hidden sm:inline">{country.title}</span>
@@ -98,12 +100,13 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
                         <div>
                             {/* Title row */}
                             <div className="flex items-center gap-4 mb-5">
-                                <div className="w-14 h-10 rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
+                                <div className="relative w-11 h-8 sm:w-14 sm:h-10 rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 flex-shrink-0">
+                                    <Image
                                         src={active.flagUrl}
                                         alt={`${active.title} flag`}
-                                        className="w-full h-full object-cover"
+                                        fill
+                                        sizes="56px"
+                                        className="object-cover"
                                     />
                                 </div>
                                 <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{active.title}</h3>
