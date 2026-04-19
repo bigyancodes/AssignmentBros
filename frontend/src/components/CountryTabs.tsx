@@ -44,15 +44,24 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
     return (
         <div className="course-card">
             {/* ── Tab bar ── */}
-            <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
+            <div
+                role="tablist"
+                aria-label="Supported countries and regions"
+                className="flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 mb-8 sm:mb-10 overflow-x-auto pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar snap-x snap-mandatory"
+            >
                 {countries.map((country, index) => {
                     const isActive = index === activeIndex;
                     return (
                         <button
                             key={country.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActive}
+                            aria-controls={`country-panel-${country.id}`}
+                            id={`country-tab-${country.id}`}
                             onClick={() => handleTabClick(index)}
                             className={`
-                group relative flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-semibold
+                group relative flex-shrink-0 snap-start flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold
                 transition-all duration-300 cursor-pointer border overflow-hidden
                 ${isActive
                                     ? "bg-gray-900 text-white border-gray-900 shadow-lg shadow-gray-900/20"
@@ -79,7 +88,7 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
                                     className="object-cover"
                                 />
                             </div>
-                            <span className="hidden sm:inline">{country.title}</span>
+                            <span className="whitespace-nowrap">{country.title}</span>
                         </button>
                     );
                 })}
