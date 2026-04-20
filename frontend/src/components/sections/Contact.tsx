@@ -6,7 +6,7 @@ import { siteConfig, whatsappLink } from "@/config/site";
 
 export default function Contact() {
   return (
-    <section id="contact-section" className="relative py-16 lg:py-20 overflow-hidden bg-white">
+    <section id="contact-section" className="relative py-16 sm:py-20 lg:py-28 overflow-hidden bg-white">
       {/* Decorative */}
       <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-emerald-50/40 rounded-full blur-3xl -translate-x-1/3 -translate-y-1/4 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-72 h-72 bg-gray-50 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none" />
@@ -22,7 +22,7 @@ export default function Contact() {
         />
 
         {/* Lottie (left) + Form (right) — top aligned */}
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-10">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-10 sm:mb-12">
           <div className="hidden lg:flex items-start justify-center pointer-events-none pt-4">
             <div className="w-full max-w-[440px]">
               <LottiePlayer
@@ -34,11 +34,13 @@ export default function Contact() {
             </div>
           </div>
 
-          <ContactForm />
+          <div className="w-full max-w-xl mx-auto lg:max-w-none">
+            <ContactForm />
+          </div>
         </div>
 
         {/* Contact Info — 4-column row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <a
             href={whatsappLink()}
             target="_blank"
