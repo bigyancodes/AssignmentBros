@@ -97,18 +97,21 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
             {/* ── Content panel ── */}
             <div
                 key={active.id}
+                role="tabpanel"
+                id={`country-panel-${active.id}`}
+                aria-labelledby={`country-tab-${active.id}`}
                 className="rounded-2xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/80 shadow-[0_2px_8px_rgba(0,0,0,0.04),0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden"
                 style={{ animation: "fadeSlideUp 0.4s ease-out" }}
             >
                 {/* Top accent bar */}
                 <div className="h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-600" />
 
-                <div className="p-8 sm:p-10 lg:p-12">
-                    <div className="grid lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-start">
+                <div className="p-5 sm:p-8 lg:p-12">
+                    <div className="grid lg:grid-cols-[1fr_auto] gap-8 sm:gap-10 lg:gap-16 items-start">
                         {/* Left: Info */}
                         <div>
                             {/* Title row */}
-                            <div className="flex items-center gap-4 mb-5">
+                            <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-5">
                                 <div className="relative w-11 h-8 sm:w-14 sm:h-10 rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 flex-shrink-0">
                                     <Image
                                         src={active.flagUrl}
@@ -118,16 +121,16 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
                                         className="object-cover"
                                     />
                                 </div>
-                                <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{active.title}</h3>
+                                <h3 className="text-xl sm:text-3xl font-extrabold text-gray-900">{active.title}</h3>
                             </div>
 
                             {/* Description */}
-                            <p className="text-gray-500 text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
+                            <p className="text-gray-500 text-sm sm:text-base leading-relaxed mb-6 sm:mb-8 max-w-xl">
                                 {active.description}
                             </p>
 
                             {/* Programs */}
-                            <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 sm:gap-y-3">
                                 {active.programs.map((program) => (
                                     <div key={program} className="flex items-center gap-3">
                                         <div className="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
