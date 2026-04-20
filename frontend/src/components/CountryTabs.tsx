@@ -143,27 +143,29 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
                         </div>
 
                         {/* Right: Stats + CTA */}
-                        <div className="flex flex-col gap-4 min-w-[200px]">
-                            {active.stats.map((stat) => (
-                                <div
-                                    key={stat.label}
-                                    className="bg-gray-50 rounded-xl px-6 py-5 text-center border border-gray-100"
-                                >
-                                    <div className="text-2xl font-extrabold bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent mb-0.5">
-                                        {stat.value}
+                        <div className="flex flex-col gap-4 lg:min-w-[210px]">
+                            <div className="grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-4">
+                                {active.stats.map((stat) => (
+                                    <div
+                                        key={stat.label}
+                                        className="bg-gray-50 rounded-xl px-3 sm:px-6 py-4 sm:py-5 text-center border border-gray-100"
+                                    >
+                                        <div className="text-base sm:text-2xl font-extrabold bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent mb-0.5 truncate">
+                                            {stat.value}
+                                        </div>
+                                        <div className="text-[10px] sm:text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+                                            {stat.label}
+                                        </div>
                                     </div>
-                                    <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
-                                        {stat.label}
-                                    </div>
-                                </div>
-                            ))}
+                                ))}
+                            </div>
 
                             {/* CTA */}
                             <a
                                 href={`https://wa.me/${whatsappNumber}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="group flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg mt-2"
+                                className="group flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow-lg lg:mt-2 w-full"
                             >
                                 <Sparkles size={14} className="opacity-70" />
                                 Get Help Now
