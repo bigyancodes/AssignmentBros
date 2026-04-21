@@ -7,10 +7,10 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="bg-gray-900 border-t border-gray-800 overflow-hidden relative flex flex-col justify-between pt-16">
+        <footer className="bg-gray-900 border-t border-gray-800 overflow-hidden relative flex flex-col justify-between pt-12 sm:pt-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex-grow">
                 {/* Top Section — 4 Columns */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-8 mb-6 sm:mb-4">
 
                     {/* Column 1: Brand */}
                     <div className="space-y-6">
@@ -106,19 +106,19 @@ export default function Footer() {
             </div>
 
             {/* Massive Text Background */}
-            <div className="w-full relative flex justify-center items-end mt-8 mb-[-2%] select-none pointer-events-none">
-                <div aria-hidden="true" className="text-[10vw] leading-none font-black tracking-tighter text-gray-800/60 uppercase">
+            <div className="w-full relative flex justify-center items-end mt-6 sm:mt-8 mb-[-2%] select-none pointer-events-none">
+                <div aria-hidden="true" className="text-[11vw] sm:text-[10vw] leading-none font-black tracking-tighter text-gray-800/60 uppercase">
                     Assignment<span className="text-emerald-900/40">Bros</span>
                 </div>
             </div>
 
             {/* Bottom Legal Bar */}
-            <div className="w-full border-t border-gray-800/80 bg-gray-900 relative z-10 py-6">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-gray-500 text-sm font-medium text-center md:text-left">
+            <div className="w-full border-t border-gray-800/80 bg-gray-900 relative z-10 py-5 sm:py-6">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+                    <p className="text-gray-500 text-xs sm:text-sm font-medium text-center md:text-left">
                         &copy; {currentYear} AssignmentBros. All rights reserved.
                     </p>
-                    <div className="flex items-center justify-center gap-4 sm:gap-6 text-sm font-medium text-gray-500">
+                    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-6 text-sm font-medium text-gray-500">
                         <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Privacy Policy</Link>
                         <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Terms of Service</Link>
                         <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Refund Policy</Link>
