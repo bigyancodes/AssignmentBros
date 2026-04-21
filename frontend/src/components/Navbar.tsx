@@ -63,41 +63,55 @@ export default function Navbar() {
 
                     {/* Mobile Menu Toggle */}
                     <button
+                        type="button"
                         onClick={() => setIsOpen(!isOpen)}
-                        className="lg:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
-                        aria-label="Toggle menu"
+                        className="lg:hidden p-2.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer"
+                        aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-nav-menu"
                     >
-                        {isOpen ? <X size={22} /> : <Menu size={22} />}
+                        {isOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
                     </button>
                 </div>
             </div>
 
+            {/* Mobile Backdrop */}
+            {isOpen && (
+                <div
+                    className="lg:hidden fixed inset-0 top-16 bg-gray-900/20 backdrop-blur-xs -z-10"
+                    onClick={() => setIsOpen(false)}
+                    aria-hidden="true"
+                />
+            )}
+
             {/* Mobile Menu */}
             <div
-                className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                id="mobile-nav-menu"
+                className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0 pointer-events-none"
                     }`}
             >
-                <div className="bg-white/95 backdrop-blur-xl border-t border-gray-100 px-4 pb-6 pt-2">
+                <div className="bg-white/95 backdrop-blur-xl border-t border-gray-100 shadow-lg px-4 pb-6 pt-3">
                     <div className="flex flex-col gap-1">
                         {navLinks.map((link) => (
                             <a
                                 key={link.label}
                                 href={link.href}
                                 onClick={() => setIsOpen(false)}
-                                className="px-4 py-3 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+                                className="px-4 py-3 min-h-[44px] flex items-center text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
                             >
                                 {link.label}
                             </a>
                         ))}
                     </div>
-                    <div className="mt-4 px-4">
+                    <div className="mt-4 pt-3 border-t border-gray-100">
                         <a
                             href={whatsappLink()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white w-full py-3 rounded-lg font-semibold text-sm transition-all"
+                            onClick={() => setIsOpen(false)}
+                            className="flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white w-full py-3.5 rounded-xl font-semibold text-sm transition-all shadow-sm"
                         >
-                            <Sparkles size={14} className="opacity-70" />
+                            <Sparkles size={14} className="opacity-70" aria-hidden="true" />
                             Get Free Quote
                         </a>
                     </div>
