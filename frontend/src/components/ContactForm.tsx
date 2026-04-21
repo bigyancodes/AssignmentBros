@@ -28,7 +28,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/60 shadow-[0_2px_8px_rgba(0,0,0,0.04),0_8px_30px_rgba(0,0,0,0.05)] p-6 sm:p-8">
+    <div className="rounded-2xl border border-gray-100 bg-gradient-to-br from-white to-gray-50/60 shadow-[0_2px_8px_rgba(0,0,0,0.04),0_8px_30px_rgba(0,0,0,0.05)] p-5 sm:p-8">
       <h3 className="text-lg font-bold text-gray-900 mb-1">Send Us a Message</h3>
       <p className="text-gray-500 text-xs mb-5">We&apos;ll get back to you shortly.</p>
 
