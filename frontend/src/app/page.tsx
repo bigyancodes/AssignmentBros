@@ -2,7 +2,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollAnimations from "@/components/ScrollAnimations";
 import Hero from "@/components/sections/Hero";
+import TrustBar from "@/components/sections/TrustBar";
 import Services from "@/components/sections/Services";
+import HowItWorks from "@/components/sections/HowItWorks";
 import Worldwide from "@/components/sections/Worldwide";
 import Relax from "@/components/sections/Relax";
 import Strategy from "@/components/sections/Strategy";
@@ -13,7 +15,9 @@ export default function Home() {
     <ScrollAnimations>
       <Navbar />
       <Hero />
+      <TrustBar />
       <Services />
+      <HowItWorks />
       <Worldwide />
       <Relax />
       <Strategy />
