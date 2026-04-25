@@ -8,6 +8,7 @@ import HowItWorks from "@/components/sections/HowItWorks";
 import Worldwide from "@/components/sections/Worldwide";
 import Relax from "@/components/sections/Relax";
 import Strategy from "@/components/sections/Strategy";
+import QuickQuote from "@/components/sections/QuickQuote";
 import Reviews from "@/components/sections/Reviews";
 import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
@@ -23,6 +24,7 @@ export default function Home() {
       <Worldwide />
       <Relax />
       <Strategy />
+      <QuickQuote />
       <Reviews />
       <Faq />
       <Contact />
