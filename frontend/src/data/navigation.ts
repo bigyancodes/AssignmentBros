@@ -1,12 +1,13 @@
 export interface NavLink {
+  id: string;
   label: string;
   href: string;
 }
 
 export const navLinks: NavLink[] = [
-  { label: "Home", href: "#top" },
-  { label: "Services", href: "#services" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "FAQ", href: "#faq" },
+  { id: "top", label: "Home", href: "/#top" },
+  { id: "services", label: "Services", href: "/#services" },
+  { id: "how-it-works", label: "How It Works", href: "/#how-it-works" },
+  { id: "reviews", label: "Reviews", href: "/#reviews" },
+  { id: "faq", label: "FAQ", href: "/#faq" },
 ];
