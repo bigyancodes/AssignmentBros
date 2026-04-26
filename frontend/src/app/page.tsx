@@ -12,6 +12,8 @@ import QuickQuote from "@/components/sections/QuickQuote";
 import Reviews from "@/components/sections/Reviews";
 import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import BackToTop from "@/components/BackToTop";
 
 export default function Home() {
   return (
@@ -29,6 +31,8 @@ export default function Home() {
       <Faq />
       <Contact />
       <Footer />
+      <BackToTop />
+      <FloatingWhatsApp />
     </ScrollAnimations>
   );
 }
