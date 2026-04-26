@@ -9,11 +9,37 @@ import { navLinks } from "@/data/navigation";
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState("top");
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 20);
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 20);
+            if (window.scrollY < 160) setActiveSection("top");
+        };
         window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    useEffect(() => {
+        const sections = navLinks
+            .filter((link) => link.id !== "top")
+            .map((link) => document.getElementById(link.id))
+            .filter((el): el is HTMLElement => el !== null);
+
+        if (sections.length === 0) return;
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visible = entries.find((entry) => entry.isIntersecting);
+                if (visible?.target.id) {
+                    setActiveSection(visible.target.id);
+                }
+            },
+            { rootMargin: "-35% 0px -55% 0px" }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+        return () => observer.disconnect();
     }, []);
 
     useEffect(() => {
@@ -58,15 +84,22 @@ export default function Navbar() {
 
                     {/* Desktop Nav Links */}
                     <div className="hidden lg:flex items-center gap-1">
-                        {navLinks.map((link) => (
-                            <a
-                                key={link.label}
-                                href={link.href}
-                                className="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-900 rounded-lg hover:bg-gray-100/60 transition-all duration-200"
-                            >
-                                {link.label}
-                            </a>
-                        ))}
+                        {navLinks.map((link) => {
+                            const isActive = activeSection === link.id;
+                            return (
+                                <Link
+                                    key={link.label}
+                                    href={link.href}
+                                    aria-current={isActive ? "location" : undefined}
+                                    className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${isActive
+                                        ? "text-gray-900 bg-emerald-50/80 font-semibold"
+                                        : "text-gray-500 hover:text-gray-900 hover:bg-gray-100/60"
+                                        }`}
+                                >
+                                    {link.label}
+                                </Link>
+                            );
+                        })}
                     </div>
 
                     {/* Desktop CTA */}
@@ -113,16 +146,23 @@ export default function Navbar() {
             >
                 <div className="bg-white/95 backdrop-blur-xl border-t border-gray-100 shadow-lg px-4 pb-6 pt-3">
                     <div className="flex flex-col gap-1">
-                        {navLinks.map((link) => (
-                            <a
-                                key={link.label}
-                                href={link.href}
-                                onClick={() => setIsOpen(false)}
-                                className="px-4 py-3 min-h-[44px] flex items-center text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
-                            >
-                                {link.label}
-                            </a>
-                        ))}
+                        {navLinks.map((link) => {
+                            const isActive = activeSection === link.id;
+                            return (
+                                <Link
+                                    key={link.label}
+                                    href={link.href}
+                                    onClick={() => setIsOpen(false)}
+                                    aria-current={isActive ? "location" : undefined}
+                                    className={`px-4 py-3 min-h-[44px] flex items-center text-sm font-medium rounded-lg transition-colors ${isActive
+                                        ? "text-emerald-700 bg-emerald-50 font-semibold"
+                                        : "text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+                                        }`}
+                                >
+                                    {link.label}
+                                </Link>
+                            );
+                        })}
                     </div>
                     <div className="mt-4 pt-3 border-t border-gray-100">
                         <a
