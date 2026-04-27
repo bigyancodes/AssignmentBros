@@ -62,7 +62,7 @@ export default function Footer() {
                         <ul className="space-y-4">
                             {['Assignment Writing', 'Final Year Projects', 'Research & Thesis', 'Coding Projects', 'Editing & Proofreading'].map((item) => (
                                 <li key={item}>
-                                    <Link href="#services" className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
+                                    <Link href="/#services" className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
                                         <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                                         {item}
                                     </Link>
@@ -119,9 +119,9 @@ export default function Footer() {
                         &copy; {currentYear} AssignmentBros. All rights reserved.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-6 text-sm font-medium text-gray-500">
-                        <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Privacy Policy</Link>
-                        <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Terms of Service</Link>
-                        <Link href="/" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Refund Policy</Link>
+                        <Link href="/privacy" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Privacy Policy</Link>
+                        <Link href="/terms" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Terms of Service</Link>
+                        <Link href="/refund" className="hover:text-emerald-400 transition-colors duration-300 uppercase text-xs tracking-wider">Refund Policy</Link>
                     </div>
                 </div>
             </div>
