@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Twitter, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { siteConfig, whatsappLink } from "@/config/site";
 import { navLinks } from "@/data/navigation";
+
+const socialChannels = [
+    { label: "Twitter", href: siteConfig.social.twitter, icon: Twitter },
+    { label: "Facebook", href: siteConfig.social.facebook, icon: Facebook },
+    { label: "Instagram", href: siteConfig.social.instagram, icon: Instagram },
+    { label: "LinkedIn", href: siteConfig.social.linkedin, icon: Linkedin },
+].filter((item) => Boolean(item.href));
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -25,19 +33,35 @@ export default function Footer() {
                         <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
                             Premium academic support designed to help you excel. Your success is our mission.
                         </p>
-                        <div className="flex items-center gap-4">
-                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
-                                <Twitter size={18} />
-                            </Link>
-                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
-                                <Facebook size={18} />
-                            </Link>
-                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
-                                <Instagram size={18} />
-                            </Link>
-                            <Link href="/" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300">
-                                <Linkedin size={18} />
-                            </Link>
+                        <div className="flex items-center gap-3">
+                            <a
+                                href={whatsappLink()}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Chat on WhatsApp"
+                                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-emerald-500 hover:text-white transition-all duration-300"
+                            >
+                                <WhatsAppIcon className="w-[18px] h-[18px]" />
+                            </a>
+                            <a
+                                href={`mailto:${siteConfig.email}`}
+                                aria-label="Email AssignmentBros"
+                                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-emerald-500 hover:text-white transition-all duration-300"
+                            >
+                                <Mail size={18} aria-hidden="true" />
+                            </a>
+                            {socialChannels.map(({ label, href, icon: Icon }) => (
+                                <a
+                                    key={label}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={label}
+                                    className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all duration-300"
+                                >
+                                    <Icon size={18} aria-hidden="true" />
+                                </a>
+                            ))}
                         </div>
                     </div>
 
