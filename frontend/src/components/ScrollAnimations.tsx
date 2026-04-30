@@ -10,6 +10,10 @@ export default function ScrollAnimations({ children }: ScrollAnimationsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     let ctx: { revert: () => void } | undefined;
     let refreshId: ReturnType<typeof setTimeout> | undefined;
 
