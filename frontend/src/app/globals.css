@@ -30,6 +30,11 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  .animate-slide-up,
+  .animate-fade-in {
+    animation: none !important;
+  }
 }
 
 body {
