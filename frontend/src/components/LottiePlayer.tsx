@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ComponentType, type CSSProperties } from "react";
 import type { LottieComponentProps } from "lottie-react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type LottieComponent = ComponentType<LottieComponentProps>;
 
@@ -29,6 +30,7 @@ export default function LottiePlayer({
 }: LottiePlayerProps) {
   const [Lottie, setLottie] = useState<LottieComponent | null>(null);
   const [animationData, setAnimationData] = useState<unknown>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     let cancelled = false;
@@ -59,8 +61,8 @@ export default function LottiePlayer({
     <div className={className} aria-hidden="true">
       <Lottie
         animationData={animationData}
-        loop
-        autoplay
+        loop={!reducedMotion}
+        autoplay={!reducedMotion}
         style={{ width: "100%", height: "auto", ...style }}
         rendererSettings={{ preserveAspectRatio }}
       />
