@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { CheckCircle, ArrowRight, Sparkles } from "lucide-react";
 import type { Country } from "@/data/countries";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 interface CountryTabsProps {
     readonly countries: Country[];
@@ -13,9 +14,13 @@ interface CountryTabsProps {
 export default function CountryTabs({ countries, whatsappNumber }: CountryTabsProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isAutoCycling, setIsAutoCycling] = useState(true);
+    const [isPaused, setIsPaused] = useState(false);
+    const reducedMotion = useReducedMotion();
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
+    const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
     const active = countries[activeIndex] ?? countries[0];
+    const shouldCycle = isAutoCycling && !isPaused && !reducedMotion;
 
     // Auto-cycle logic
     const startAutoCycle = useCallback(() => {
@@ -26,13 +31,13 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
     }, [countries.length]);
 
     useEffect(() => {
-        if (isAutoCycling) {
+        if (shouldCycle) {
             startAutoCycle();
         }
         return () => {
             if (intervalRef.current) clearInterval(intervalRef.current);
         };
-    }, [isAutoCycling, startAutoCycle]);
+    }, [shouldCycle, startAutoCycle]);
 
     // Handle manual tab click — stop auto-cycling
     const handleTabClick = (index: number) => {
@@ -41,8 +46,28 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
         setActiveIndex(index);
     };
 
+    const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+        let nextIndex: number | null = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % countries.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + countries.length) % countries.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = countries.length - 1;
+
+        if (nextIndex !== null) {
+            event.preventDefault();
+            handleTabClick(nextIndex);
+            tabRefs.current[nextIndex]?.focus();
+        }
+    };
+
     return (
-        <div className="course-card">
+        <div
+            className="course-card"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocus={() => setIsPaused(true)}
+            onBlur={() => setIsPaused(false)}
+        >
             {/* ── Tab bar ── */}
             <div
                 role="tablist"
@@ -54,12 +79,17 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
                     return (
                         <button
                             key={country.id}
+                            ref={(el) => {
+                                tabRefs.current[index] = el;
+                            }}
                             type="button"
                             role="tab"
+                            tabIndex={isActive ? 0 : -1}
                             aria-selected={isActive}
                             aria-controls={`country-panel-${country.id}`}
                             id={`country-tab-${country.id}`}
                             onClick={() => handleTabClick(index)}
+                            onKeyDown={(e) => handleTabKeyDown(e, index)}
                             className={`
                 group relative flex-shrink-0 snap-start flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold
                 transition-all duration-300 cursor-pointer border overflow-hidden
@@ -70,7 +100,7 @@ export default function CountryTabs({ countries, whatsappNumber }: CountryTabsPr
               `}
                         >
                             {/* Progress bar for auto-cycling */}
-                            {isActive && isAutoCycling && (
+                            {isActive && shouldCycle && (
                                 <div
                                     className="absolute bottom-0 left-0 h-[3px] bg-emerald-400 rounded-full"
                                     style={{
