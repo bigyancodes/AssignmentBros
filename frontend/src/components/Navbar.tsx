@@ -65,6 +65,7 @@ export default function Navbar() {
 
     return (
         <nav
+            aria-label="Primary"
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
                 ? "bg-white/80 backdrop-blur-xl border-b border-gray-200/60 shadow-sm"
                 : "bg-transparent"
@@ -110,7 +111,7 @@ export default function Navbar() {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 hover:-translate-y-px shadow-sm"
                         >
-                            <Sparkles size={14} className="opacity-70" />
+                            <Sparkles size={14} className="opacity-70" aria-hidden="true" />
                             Get Quote
                         </a>
                     </div>
