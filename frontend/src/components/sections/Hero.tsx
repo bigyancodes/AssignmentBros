@@ -13,7 +13,7 @@ const trustHighlights = [
 export default function Hero() {
   return (
     <section className="relative min-h-[85vh] lg:min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-24">
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div
           className="absolute inset-0 opacity-[0.4]"
           style={{
@@ -57,9 +57,9 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="group relative inline-flex items-center justify-center gap-2.5 bg-gray-900 hover:bg-gray-800 text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5 shadow-lg w-full sm:w-auto"
               >
-                <Sparkles size={18} className="opacity-70" />
+                <Sparkles size={18} className="opacity-70" aria-hidden="true" />
                 Get Free Quote
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </a>
 
               <a
