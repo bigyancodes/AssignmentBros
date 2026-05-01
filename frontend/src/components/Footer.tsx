@@ -66,41 +66,41 @@ export default function Footer() {
                     </div>
 
                     {/* Column 2: Quick Links */}
-                    <div>
+                    <nav aria-label="Quick links">
                         <h3 className="text-white font-bold mb-6 tracking-wide">Quick Links</h3>
                         <ul className="space-y-4">
                             {navLinks.map((link) => (
                                 <li key={link.label}>
                                     <Link href={link.href} className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
-                                        <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                                        <ArrowRight size={14} aria-hidden="true" className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                                         {link.label}
                                     </Link>
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </nav>
 
                     {/* Column 3: Services */}
-                    <div>
+                    <nav aria-label="Top services">
                         <h3 className="text-white font-bold mb-6 tracking-wide">Top Services</h3>
                         <ul className="space-y-4">
                             {['Assignment Writing', 'Final Year Projects', 'Research & Thesis', 'Coding Projects', 'Editing & Proofreading'].map((item) => (
                                 <li key={item}>
                                     <Link href="/#services" className="group flex items-center gap-2 text-gray-400 hover:text-emerald-400 text-sm transition-colors duration-300">
-                                        <ArrowRight size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                                        <ArrowRight size={14} aria-hidden="true" className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                                         {item}
                                     </Link>
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </nav>
 
                     {/* Column 4: Contact Info */}
                     <div>
                         <h3 className="text-white font-bold mb-6 tracking-wide">Contact Us</h3>
                         <ul className="space-y-5">
                             <li className="flex items-start gap-3 text-gray-400 text-sm">
-                                <Phone size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                                <Phone size={18} aria-hidden="true" className="text-emerald-400 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <span className="block text-white mb-1">WhatsApp</span>
                                     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors duration-300">
@@ -109,7 +109,7 @@ export default function Footer() {
                                 </div>
                             </li>
                             <li className="flex items-start gap-3 text-gray-400 text-sm">
-                                <Mail size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                                <Mail size={18} aria-hidden="true" className="text-emerald-400 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <span className="block text-white mb-1">Email</span>
                                     <a href={`mailto:${siteConfig.email}`} className="hover:text-emerald-400 transition-colors duration-300">
@@ -118,7 +118,7 @@ export default function Footer() {
                                 </div>
                             </li>
                             <li className="flex items-start gap-3 text-gray-400 text-sm">
-                                <MapPin size={18} className="text-emerald-400 flex-shrink-0 mt-0.5" />
+                                <MapPin size={18} aria-hidden="true" className="text-emerald-400 flex-shrink-0 mt-0.5" />
                                 <div>
                                     <span className="block text-white mb-1">Location</span>
                                     <span>{siteConfig.location}<br />Serving globally (AU, UK, US)</span>
