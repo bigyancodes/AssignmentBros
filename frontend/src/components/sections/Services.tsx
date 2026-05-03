@@ -10,9 +10,10 @@ export default function Services() {
       style={{ background: "linear-gradient(180deg, #f8fafb 0%, #f1f5f4 100%)" }}
     >
       {/* Decorative blurs */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-50/50 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-50/30 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+      <div aria-hidden="true" className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-50/50 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4 pointer-events-none" />
+      <div aria-hidden="true" className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-50/30 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3 pointer-events-none" />
       <div
+        aria-hidden="true"
         className="absolute inset-0 opacity-[0.35] pointer-events-none"
         style={{
           backgroundImage:
@@ -37,7 +38,7 @@ export default function Services() {
               className="group glass-panel rounded-2xl p-5 sm:p-7 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300"
             >
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-gray-900 mb-5">
-                <service.icon size={20} className="text-emerald-400" />
+                <service.icon size={20} className="text-emerald-400" aria-hidden="true" />
               </div>
 
               <h3 className="text-[17px] font-bold text-gray-900 mb-1.5">{service.title}</h3>
@@ -47,7 +48,7 @@ export default function Services() {
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2.5">
                     <div className="flex-shrink-0 w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center">
-                      <CheckCircle size={11} className="text-emerald-600" />
+                      <CheckCircle size={11} className="text-emerald-600" aria-hidden="true" />
                     </div>
                     <span className="text-sm text-gray-600 font-medium">{feature}</span>
                   </li>
