@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/graduation-cap.svg" width="80" height="80" alt="Logo" />
-  
+  <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/graduation-cap.svg" width="80" height="80" alt="AssignmentBros Logo" />
+
   <h1 align="center">AssignmentBros</h1>
 
   <p align="center">
-    A premium, high-performance frontend for an academic assignment help service.
+    A fast, responsive Next.js frontend for an academic assignment help service.
     <br />
     <br />
     <a href="https://github.com/bigyancodes/AssignmentBros/issues">Report Bug</a>
@@ -13,22 +13,20 @@
   </p>
 </div>
 
-<!-- ABOUT THE PROJECT -->
-## 🌟 About The Project
+## About The Project
 
-**AssignmentBros** is a modern, responsive frontend application designed to provide a premium user experience for students seeking academic assistance. It uses smooth scroll animations, high-quality Lottie and Rive interactive graphics, and a sleek dark-emerald glassmorphic theme to build trust and convey professionalism.
+**AssignmentBros** is a responsive Next.js App Router application designed for students seeking academic support worldwide. It combines GSAP scroll reveals, Rive and Lottie interactive graphics, a quick quote builder, and structured SEO metadata in a clean emerald-and-slate design system.
 
-### ✨ Key Features
+### Key Features
 
-* **Advanced Animations**: Powered by **GSAP (ScrollTrigger)** for highly performant scroll animations.
-* **Interactive Graphics**: Integrates **Rive** and **Lottie** animations to create an engaging experience.
-* **Modern UI/UX**: Features frosted glass UI elements (glassmorphism), complex gradients, and dynamic layouts.
-* **Global Access Hub**: Fully interactive tabbed navigation showcasing global university support standards.
-* **Responsive Design**: Flawlessly adapts to any device, from mobile phones to massive 4K displays.
+* **Responsive Mobile-First Layout**: Tuned across phones, tablets, laptops, and large monitors with a snap-scrolling country tab bar and accessible mobile navigation drawer.
+* **Interactive Quote Brief Builder**: Lets students select service, level, deadline, and referencing style to prefill a WhatsApp inquiry in seconds.
+* **Interactive Graphics**: Uses **Rive** and lazy-loaded **Lottie** animations that automatically respect `prefers-reduced-motion`.
+* **Worldwide University Hub**: Tabbed region guide covering Australia, Nepal, UK, US, Europe, and Middle East & Asia with optimized `next/image` flags.
+* **Complete Landing Sections & Legal Routes**: Includes Hero, Trust Bar, Services, How It Works, Worldwide Hub, Quick Quote, Reviews, FAQ Accordion, Contact Form, custom 404, and `/privacy`, `/terms`, `/refund` pages.
+* **SEO & Structured Data**: Generates `Organization`, `EducationalOrganization`, `FAQPage`, and `WebSite` JSON-LD schemas synced directly from shared data modules, plus `sitemap.xml`, `robots.txt`, and `manifest.webmanifest`.
 
-### 🛠️ Built With
-
-This project relies on the following modern technologies:
+### Built With
 
 * [![Next.js][Next.js]][Next-url]
 * [![React][React.js]][React-url]
@@ -36,72 +34,70 @@ This project relies on the following modern technologies:
 * [![GSAP][GSAP-badge]][GSAP-url]
 * [![TypeScript][TypeScript-badge]][TypeScript-url]
 
-<!-- GETTING STARTED -->
-## 🚀 Getting Started
-
-To get a local copy up and running, follow these simple steps.
+## Getting Started
 
 ### Prerequisites
 
-Make sure you have Node.js installed on your machine.
-* npm
-  ```sh
-  npm install npm@latest -g
-  ```
+* Node.js 20+ (see `.nvmrc`)
 
 ### Installation
 
-1. Clone the repository
+1. Clone the repository:
    ```sh
    git clone https://github.com/bigyancodes/AssignmentBros.git
    ```
-2. Navigate to the frontend directory
+2. Navigate to the frontend directory and install packages:
    ```sh
    cd AssignmentBros/frontend
+   npm ci
    ```
-3. Install NPM packages
-   ```sh
-   npm install
-   ```
-4. Start the development server
+3. Start the development server:
    ```sh
    npm run dev
    ```
-5. Open your browser and navigate to `http://localhost:3000`
+4. Open `http://localhost:3000` in your browser.
 
-<!-- PROJECT STRUCTURE -->
-## 📁 Project Structure
+### Verification Commands
+
+```sh
+npm run lint       # ESLint check
+npm run typecheck  # TypeScript check
+npm run build      # Production build
+```
+
+## Project Structure
 
 ```text
 frontend/
-├── src/
-│   ├── app/                 # Next.js App Router (Pages, Layout)
-│   ├── components/          # Reusable React components (Navbar, Footer, Lottie embeds)
-│   └── globals.css          # Tailwind configurations & custom CSS utilities
-├── public/                  # Static assets (Animations, Images)
-├── tailwind.config.ts       # Tailwind CSS setup
-└── package.json             # Project dependencies
+├── public/
+│   ├── animations/          # Rive (.riv) and Lottie (.json) assets
+│   └── og-image.png         # OpenGraph share preview
+└── src/
+    ├── app/                 # Next.js App Router pages, layout, sitemap, robots, manifest
+    ├── components/
+    │   ├── sections/        # Landing page sections (Hero, Services, HowItWorks, Reviews, Faq, etc.)
+    │   └── ui/              # Shared UI primitives (Spinner, SectionBadge, SectionHeading, WhatsAppIcon)
+    ├── config/              # Central siteConfig (brand, contact, WhatsApp helper)
+    ├── data/                # Structured content (services, countries, process, quote, reviews, faq)
+    └── hooks/               # Custom React hooks (useReducedMotion)
 ```
 
-## 🎨 Design System
+## Design System
 
-- **Primary Colors**: Dark Gray-900 (`#111827`) & Emerald-400 (`#34D399`)
-- **Typography**: Inter (Google Fonts)
-- **Styling Method**: Tailwind Utility Classes with a custom `.glass-panel` utility for frosted effects.
+- **Primary Colors**: Crisp White (`#FFFFFF`), Slate Gray-900 (`#111827`) & Emerald (`#10B981` / `#059669`)
+- **Typography**: Inter via `next/font/google`
+- **Styling**: Tailwind CSS v4 with a `.glass-panel` utility and accessible focus rings
 
-<!-- LICENSE -->
-## 📄 License
+## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See [LICENSE](./LICENSE) for more information.
 
-<!-- ACKNOWLEDGMENTS -->
-## 🙏 Acknowledgments
+## Acknowledgments
 
-* [Lucide React](https://lucide.dev/) for beautiful icons.
-* [GSAP](https://gsap.com/) for the smoothest animations.
-* [Rive](https://rive.app/) & [LottieFiles](https://lottiefiles.com/) for dynamic interactive elements.
+* [Lucide React](https://lucide.dev/) for icons.
+* [GSAP](https://gsap.com/) for scroll animations.
+* [Rive](https://rive.app/) & [LottieFiles](https://lottiefiles.com/) for interactive vector animations.
 
-<!-- MARKDOWN LINKS & IMAGES -->
 [Next.js]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
 [Next-url]: https://nextjs.org/
 [React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
