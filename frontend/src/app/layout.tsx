@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import JsonLd from '@/components/JsonLd';
+import { siteConfig } from '@/config/site';
 import './globals.css';
 
 const inter = Inter({
@@ -9,7 +10,7 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const SITE_URL = 'https://assignmentbros.com';
+const SITE_URL = siteConfig.url;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    'Get expert assignment help worldwide. Professional essay writing, coding projects, dissertations, research papers & thesis assistance. Plagiarism-free, on-time delivery. Trusted by 10,000+ students in Australia, Nepal, UK & US.',
+    'Get expert assignment help worldwide. Professional essay writing, coding projects, dissertations, research papers & thesis assistance. Plagiarism-free, on-time delivery. Trusted by students in Australia, Nepal, UK & US.',
 
   keywords: [
     'assignment help',
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     siteName: 'AssignmentBros',
     title: 'AssignmentBros — Expert Assignment Help & Academic Writing Services',
     description:
-      'Professional essay writing, coding projects, dissertations & assignment help. Plagiarism-free, on-time delivery. Trusted by 10,000+ students worldwide.',
+      'Professional essay writing, coding projects, dissertations & assignment help. Plagiarism-free, on-time delivery. Trusted by students worldwide.',
     images: [
       {
         url: `${SITE_URL}/og-image.png`,
@@ -104,8 +105,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className={`${inter.className} min-h-screen antialiased bg-gray-50 selection:bg-brand-200 selection:text-brand-900`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-gray-900 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <JsonLd />
-        <main>
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>
       </body>
