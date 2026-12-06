@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@rive-app/react-canvas": "^4.27.0",
+    "@rive-app/react-canvas": "^4.42.0",
     "gsap": "^3.14.2",
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.575.0",
